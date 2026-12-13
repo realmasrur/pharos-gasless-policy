@@ -1,0 +1,28 @@
+{
+  "name": "pharos-gasless-policy",
+  "version": "0.1.0",
+  "description": "PolicySponsor: a reusable willPay policy for Pharos native sponsored transactions (0x53) + zero-dependency tooling and boundary verification",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "selftest": "node scripts/selftest.mjs",
+    "test:contracts": "forge test -vv",
+    "build:contracts": "forge build",
+    "send": "node scripts/send53.mjs",
+    "boundary": "node scripts/boundary.mjs",
+    "voucher": "node scripts/voucher.mjs",
+    "fund": "node scripts/fund-vault.mjs",
+    "test:e2e": "node test/e2e-mock.mjs",
+    "test": "node scripts/selftest.mjs && node test/e2e-mock.mjs && node test/check-mock.mjs && node test/policy-evidence-mock.mjs",
+    "setup": "node scripts/setup.mjs",
+    "check": "node scripts/check.mjs",
+    "test:check": "node test/check-mock.mjs",
+    "evidence:preview": "node scripts/policy-evidence.mjs preview",
+    "evidence:onchain": "node scripts/policy-evidence.mjs onchain",
+    "test:evidence": "node test/policy-evidence-mock.mjs"
+  }
+}

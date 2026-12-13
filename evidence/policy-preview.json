@@ -1,0 +1,239 @@
+{
+  "chainId": "688689",
+  "sponsor": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+  "target": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+  "block": "34550325",
+  "accounts": {
+    "A": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+    "B": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+    "C": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead"
+  },
+  "limits": {
+    "maxGasLimit": "200000",
+    "maxFeePerGasCap": "100000000000",
+    "maxValue": "0",
+    "cooldown": "0",
+    "globalRemaining": "100",
+    "voucherSigner": "0xc72fcdcf3fcd21e1274968b0bdbef167de19940f",
+    "owner": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f"
+  },
+  "rows": [
+    {
+      "id": "OK_B_CONTROL",
+      "title": "Account B: allowed target, selector, zero value, gas within cap",
+      "caller": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "0",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "OK",
+      "expected": "OK",
+      "ok": true
+    },
+    {
+      "id": "OK_A",
+      "title": "Account A: same clean request",
+      "caller": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "0",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "OK",
+      "expected": "OK",
+      "ok": true
+    },
+    {
+      "id": "A1_C_CLAIMS_A_ID",
+      "title": "C presents A's voucher through payerData",
+      "caller": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "0",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x000000000000000000000000aa2172432331a72b60e87c2fcaf9e927ffb54a4f00000000000000000000000072124f98aa2dfce7ecaea7fb6495eb868ef8a060773acdef00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700000000000000000000000000000000000000000000000000000000000249f0000000000000000000000000000000000000000000000000000000006b1e64e800000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000000414307c70c1a1bb9f5ba52c55a351225bf64bea8a18302829e9aab2938c19f90911bb215635a074f6da0feef0a8ca7678d58d82e532b5181d4b316fcfb5924f4f71b00000000000000000000000000000000000000000000000000000000000000"
+      },
+      "decision": "VOUCHER_SENDER_MISMATCH",
+      "expected": "VOUCHER_SENDER_MISMATCH",
+      "ok": true
+    },
+    {
+      "id": "A1_C_FORGES_A_CTX",
+      "title": "C calls willPay with ctx.sender = A (identity forgery)",
+      "caller": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "0",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "CALLER_NOT_SENDER",
+      "expected": "CALLER_NOT_SENDER",
+      "ok": true
+    },
+    {
+      "id": "A1B_C_ZERO_QUOTA",
+      "title": "C has no quota and no voucher",
+      "caller": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "0",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "SENDER_NOT_ENROLLED",
+      "expected": "SENDER_NOT_ENROLLED",
+      "ok": true
+    },
+    {
+      "id": "A2A_TARGET",
+      "title": "A changes the target contract",
+      "caller": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+            "value": "0",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "TARGET_SELECTOR_NOT_ALLOWED",
+      "expected": "TARGET_SELECTOR_NOT_ALLOWED",
+      "ok": true
+    },
+    {
+      "id": "A2B_SELECTOR",
+      "title": "A changes the function selector (pong)",
+      "caller": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "0",
+            "data": "0x13ceedb70000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "TARGET_SELECTOR_NOT_ALLOWED",
+      "expected": "TARGET_SELECTOR_NOT_ALLOWED",
+      "ok": true
+    },
+    {
+      "id": "A3A_VALUE",
+      "title": "A sends nonzero value",
+      "caller": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "nonce": "0",
+        "gasLimit": "150000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "1",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "VALUE_NOT_ALLOWED",
+      "expected": "VALUE_NOT_ALLOWED",
+      "ok": true
+    },
+    {
+      "id": "A3B_GAS_CAP",
+      "title": "A sets a gas limit above the policy cap",
+      "caller": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+      "ctx": {
+        "chainId": "688689",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "nonce": "0",
+        "gasLimit": "200001",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+            "value": "0",
+            "data": "0x773acdef0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        ],
+        "payerData": "0x"
+      },
+      "decision": "GAS_LIMIT_TOO_HIGH",
+      "expected": "GAS_LIMIT_TOO_HIGH",
+      "ok": true
+    }
+  ],
+  "stateUnchanged": true
+}

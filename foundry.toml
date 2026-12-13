@@ -1,0 +1,13 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+# "paris" avoids PUSH0/newer opcodes in case the Atlantic EVM predates them.
+evm_version = "paris"
+optimizer = true
+optimizer_runs = 200
+# via_ir sidesteps "stack too deep" in willPay (many locals + a 7-arg event).
+via_ir = true

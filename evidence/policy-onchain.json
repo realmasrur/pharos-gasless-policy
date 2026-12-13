@@ -1,0 +1,712 @@
+{
+  "chainId": "688689",
+  "sponsor": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+  "target": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+  "accounts": {
+    "A": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+    "B": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+    "C": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead"
+  },
+  "limits": {
+    "maxGasLimit": "200000",
+    "maxFeePerGasCap": "100000000000",
+    "maxValue": "0",
+    "cooldown": "0",
+    "globalRemaining": "100",
+    "voucherSigner": "0xc72fcdcf3fcd21e1274968b0bdbef167de19940f",
+    "owner": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f"
+  },
+  "initial": {
+    "A": {
+      "enrolled": true,
+      "quota": "3",
+      "lastUsed": "0"
+    },
+    "B": {
+      "enrolled": true,
+      "quota": "3",
+      "lastUsed": "0"
+    },
+    "C": {
+      "enrolled": false,
+      "quota": "0",
+      "lastUsed": "0"
+    },
+    "global": "100"
+  },
+  "final": {
+    "A": {
+      "enrolled": true,
+      "quota": "2",
+      "lastUsed": "1797150478"
+    },
+    "B": {
+      "enrolled": true,
+      "quota": "2",
+      "lastUsed": "1797150469"
+    },
+    "C": {
+      "enrolled": false,
+      "quota": "0",
+      "lastUsed": "0"
+    },
+    "global": "98"
+  },
+  "rows": [
+    {
+      "id": "OK_B_CONTROL",
+      "title": "Account B: allowed target, selector, zero value, gas within cap",
+      "from": "B",
+      "preview": "OK",
+      "ok": true,
+      "checks": [
+        {
+          "name": "included, status 1",
+          "ok": true
+        },
+        {
+          "name": "B's quota consumed by exactly 1",
+          "ok": true
+        },
+        {
+          "name": "other accounts' quotas untouched",
+          "ok": true
+        },
+        {
+          "name": "Sponsored event emitted by the policy",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas (self-paid direct call)",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "OK_B_CONTROL",
+        "kind": "eip1559",
+        "sender": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+        "payer": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "1",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0xf834ca6965d9d3de5cbae2ae4c663164a2835561a6f1f609762ce8a0d732820b",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:27:48.044Z",
+        "senderBalanceBeforeSend": "19979000000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0xf834ca6965d9d3de5cbae2ae4c663164a2835561a6f1f609762ce8a0d732820b",
+        "receipt": {
+          "status": 1,
+          "gasUsed": "53684",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550354",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": [
+            {
+              "address": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+              "topics": [
+                "0xe75a209a6bbd221d2f9fa0f054fb27426c766e51d98c0bcecb544cdf0e3fb426",
+                "0x0000000000000000000000003f54b89c8f54858cca2085a9ec00c01e65bf029a",
+                "0x00000000000000000000000072124f98aa2dfce7ecaea7fb6495eb868ef8a060"
+              ],
+              "data": "0x773acdef000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000063",
+              "logIndex": 0
+            }
+          ]
+        },
+        "outcome": "INCLUDED_SUCCESS",
+        "balances": {
+          "sender": {
+            "before": "19979000000000000",
+            "after": "19925316000000000",
+            "measuredAs": "block 34550353 -> 34550354"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "53684000000000",
+          "valueMoved": "0",
+          "fee": "53684000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "0",
+        "B": "-1",
+        "C": "0"
+      }
+    },
+    {
+      "id": "OK_A",
+      "title": "Account A: same clean request",
+      "from": "A",
+      "preview": "OK",
+      "ok": true,
+      "checks": [
+        {
+          "name": "included, status 1",
+          "ok": true
+        },
+        {
+          "name": "A's quota consumed by exactly 1",
+          "ok": true
+        },
+        {
+          "name": "other accounts' quotas untouched",
+          "ok": true
+        },
+        {
+          "name": "Sponsored event emitted by the policy",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas (self-paid direct call)",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "OK_A",
+        "kind": "eip1559",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "payer": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "7",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0x636c5cd669b420160de0db0e716a76d421f7028d48ccaf3c81702fe2ee96026d",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:27:56.871Z",
+        "senderBalanceBeforeSend": "370205140000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0x636c5cd669b420160de0db0e716a76d421f7028d48ccaf3c81702fe2ee96026d",
+        "receipt": {
+          "status": 1,
+          "gasUsed": "53696",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550365",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": [
+            {
+              "address": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+              "topics": [
+                "0xe75a209a6bbd221d2f9fa0f054fb27426c766e51d98c0bcecb544cdf0e3fb426",
+                "0x000000000000000000000000aa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+                "0x00000000000000000000000072124f98aa2dfce7ecaea7fb6495eb868ef8a060"
+              ],
+              "data": "0x773acdef000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000062",
+              "logIndex": 0
+            }
+          ]
+        },
+        "outcome": "INCLUDED_SUCCESS",
+        "balances": {
+          "sender": {
+            "before": "370205140000000000",
+            "after": "370151444000000000",
+            "measuredAs": "block 34550364 -> 34550365"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "53696000000000",
+          "valueMoved": "0",
+          "fee": "53696000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "-1",
+        "B": "0",
+        "C": "0"
+      }
+    },
+    {
+      "id": "A1_C_FORGES_A_CTX",
+      "title": "C calls willPay with ctx.sender = A (identity forgery)",
+      "from": "C",
+      "preview": "CALLER_NOT_SENDER",
+      "ok": true,
+      "checks": [
+        {
+          "name": "policy preview predicted CALLER_NOT_SENDER",
+          "ok": true
+        },
+        {
+          "name": "call did not succeed (reverted on-chain or refused at RPC)",
+          "ok": true
+        },
+        {
+          "name": "no quota consumed (A, B, C, global unchanged)",
+          "ok": true
+        },
+        {
+          "name": "no Sponsored event",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas for the reverted call",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "A1_C_FORGES_A_CTX",
+        "kind": "eip1559",
+        "sender": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+        "payer": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "1",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0xcd35346250d93d9dd1d9c14d7b24ace5fd396edb1d0f36cd9080c0eadf665df2",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:28:04.551Z",
+        "senderBalanceBeforeSend": "19979000000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0xcd35346250d93d9dd1d9c14d7b24ace5fd396edb1d0f36cd9080c0eadf665df2",
+        "receipt": {
+          "status": 0,
+          "gasUsed": "28840",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550376",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": []
+        },
+        "outcome": "INCLUDED_REVERTED",
+        "balances": {
+          "sender": {
+            "before": "19979000000000000",
+            "after": "19950160000000000",
+            "measuredAs": "block 34550375 -> 34550376"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "28840000000000",
+          "valueMoved": "0",
+          "fee": "28840000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "0",
+        "B": "0",
+        "C": "0"
+      }
+    },
+    {
+      "id": "A1B_C_ZERO_QUOTA",
+      "title": "C has no quota and no voucher",
+      "from": "C",
+      "preview": "SENDER_NOT_ENROLLED",
+      "ok": true,
+      "checks": [
+        {
+          "name": "policy preview predicted SENDER_NOT_ENROLLED",
+          "ok": true
+        },
+        {
+          "name": "call did not succeed (reverted on-chain or refused at RPC)",
+          "ok": true
+        },
+        {
+          "name": "no quota consumed (A, B, C, global unchanged)",
+          "ok": true
+        },
+        {
+          "name": "no Sponsored event",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas for the reverted call",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "A1B_C_ZERO_QUOTA",
+        "kind": "eip1559",
+        "sender": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+        "payer": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "2",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0x5c9f79aea63376dfa70b98896ca73a34e0f2d888af40256b6e1d86067066be6a",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:28:12.211Z",
+        "senderBalanceBeforeSend": "19950160000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0x5c9f79aea63376dfa70b98896ca73a34e0f2d888af40256b6e1d86067066be6a",
+        "receipt": {
+          "status": 0,
+          "gasUsed": "40362",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550386",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": []
+        },
+        "outcome": "INCLUDED_REVERTED",
+        "balances": {
+          "sender": {
+            "before": "19950160000000000",
+            "after": "19909798000000000",
+            "measuredAs": "block 34550385 -> 34550386"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "40362000000000",
+          "valueMoved": "0",
+          "fee": "40362000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "0",
+        "B": "0",
+        "C": "0"
+      }
+    },
+    {
+      "id": "A2A_TARGET",
+      "title": "A changes the target contract",
+      "from": "A",
+      "preview": "TARGET_SELECTOR_NOT_ALLOWED",
+      "ok": true,
+      "checks": [
+        {
+          "name": "policy preview predicted TARGET_SELECTOR_NOT_ALLOWED",
+          "ok": true
+        },
+        {
+          "name": "call did not succeed (reverted on-chain or refused at RPC)",
+          "ok": true
+        },
+        {
+          "name": "no quota consumed (A, B, C, global unchanged)",
+          "ok": true
+        },
+        {
+          "name": "no Sponsored event",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas for the reverted call",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "A2A_TARGET",
+        "kind": "eip1559",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "payer": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "8",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0x7335c85d823176b841d21a5da8861f3b89e2596a417e74bf3bf9ed64aa1b6028",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:28:31.974Z",
+        "senderBalanceBeforeSend": "370151444000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0x7335c85d823176b841d21a5da8861f3b89e2596a417e74bf3bf9ed64aa1b6028",
+        "receipt": {
+          "status": 0,
+          "gasUsed": "31123",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550410",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": []
+        },
+        "outcome": "INCLUDED_REVERTED",
+        "balances": {
+          "sender": {
+            "before": "370151444000000000",
+            "after": "370120321000000000",
+            "measuredAs": "block 34550409 -> 34550410"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "31123000000000",
+          "valueMoved": "0",
+          "fee": "31123000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "0",
+        "B": "0",
+        "C": "0"
+      }
+    },
+    {
+      "id": "A2B_SELECTOR",
+      "title": "A changes the function selector (pong)",
+      "from": "A",
+      "preview": "TARGET_SELECTOR_NOT_ALLOWED",
+      "ok": true,
+      "checks": [
+        {
+          "name": "policy preview predicted TARGET_SELECTOR_NOT_ALLOWED",
+          "ok": true
+        },
+        {
+          "name": "call did not succeed (reverted on-chain or refused at RPC)",
+          "ok": true
+        },
+        {
+          "name": "no quota consumed (A, B, C, global unchanged)",
+          "ok": true
+        },
+        {
+          "name": "no Sponsored event",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas for the reverted call",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "A2B_SELECTOR",
+        "kind": "eip1559",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "payer": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "9",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0x37e146d6938bc98253d6185cb0e7189724782b5e3a0a8666999705cddb05b3e6",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:29:41.557Z",
+        "senderBalanceBeforeSend": "370120321000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0x37e146d6938bc98253d6185cb0e7189724782b5e3a0a8666999705cddb05b3e6",
+        "receipt": {
+          "status": 0,
+          "gasUsed": "31123",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550460",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": []
+        },
+        "outcome": "INCLUDED_REVERTED",
+        "balances": {
+          "sender": {
+            "before": "370120321000000000",
+            "after": "370089198000000000",
+            "measuredAs": "block 34550459 -> 34550460"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "31123000000000",
+          "valueMoved": "0",
+          "fee": "31123000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "0",
+        "B": "0",
+        "C": "0"
+      }
+    },
+    {
+      "id": "A3A_VALUE",
+      "title": "A sends nonzero value",
+      "from": "A",
+      "preview": "VALUE_NOT_ALLOWED",
+      "ok": true,
+      "checks": [
+        {
+          "name": "policy preview predicted VALUE_NOT_ALLOWED",
+          "ok": true
+        },
+        {
+          "name": "call did not succeed (reverted on-chain or refused at RPC)",
+          "ok": true
+        },
+        {
+          "name": "no quota consumed (A, B, C, global unchanged)",
+          "ok": true
+        },
+        {
+          "name": "no Sponsored event",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas for the reverted call",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "A3A_VALUE",
+        "kind": "eip1559",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "payer": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "10",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0x0193bfa096480211c52aaa76bcf990383d2de55f26ade625b40888561ec8bd11",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:29:49.596Z",
+        "senderBalanceBeforeSend": "370089198000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0x0193bfa096480211c52aaa76bcf990383d2de55f26ade625b40888561ec8bd11",
+        "receipt": {
+          "status": 0,
+          "gasUsed": "28870",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550472",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": []
+        },
+        "outcome": "INCLUDED_REVERTED",
+        "balances": {
+          "sender": {
+            "before": "370089198000000000",
+            "after": "370060328000000000",
+            "measuredAs": "block 34550471 -> 34550472"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "28870000000000",
+          "valueMoved": "0",
+          "fee": "28870000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "0",
+        "B": "0",
+        "C": "0"
+      }
+    },
+    {
+      "id": "A3B_GAS_CAP",
+      "title": "A sets a gas limit above the policy cap",
+      "from": "A",
+      "preview": "GAS_LIMIT_TOO_HIGH",
+      "ok": true,
+      "checks": [
+        {
+          "name": "policy preview predicted GAS_LIMIT_TOO_HIGH",
+          "ok": true
+        },
+        {
+          "name": "call did not succeed (reverted on-chain or refused at RPC)",
+          "ok": true
+        },
+        {
+          "name": "no quota consumed (A, B, C, global unchanged)",
+          "ok": true
+        },
+        {
+          "name": "no Sponsored event",
+          "ok": true
+        },
+        {
+          "name": "sender paid its own gas for the reverted call",
+          "ok": true
+        }
+      ],
+      "record": {
+        "label": "A3B_GAS_CAP",
+        "kind": "eip1559",
+        "sender": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "payer": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+        "to": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+        "value": "0",
+        "nonce": "11",
+        "gasLimit": "250000",
+        "maxFeePerGas": "1000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "hash": "0xacebdf488bf0be8d221ddef82eb381d8a32ae9c4be671340c53340ca72120a4c",
+        "payerDataBytes": 0,
+        "sentAt": "2026-12-13T08:29:57.849Z",
+        "senderBalanceBeforeSend": "370060328000000000",
+        "accepted": true,
+        "rpcReturnedHash": "0xacebdf488bf0be8d221ddef82eb381d8a32ae9c4be671340c53340ca72120a4c",
+        "receipt": {
+          "status": 0,
+          "gasUsed": "33470",
+          "effectiveGasPrice": "1000000000",
+          "blockNumber": "34550483",
+          "transactionIndex": 0,
+          "type": "0x2",
+          "from": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+          "to": "0x32b5b3027799495a3a58f2f96e3ddc82f8504e4e",
+          "logs": []
+        },
+        "outcome": "INCLUDED_REVERTED",
+        "balances": {
+          "sender": {
+            "before": "370060328000000000",
+            "after": "370026858000000000",
+            "measuredAs": "block 34550482 -> 34550483"
+          }
+        },
+        "effectiveGasPriceUsed": "1000000000",
+        "attribution": {
+          "senderDelta": "33470000000000",
+          "valueMoved": "0",
+          "fee": "33470000000000",
+          "gasPaidBySender": true,
+          "paidBy": "sender"
+        }
+      },
+      "quotaDelta": {
+        "A": "0",
+        "B": "0",
+        "C": "0"
+      }
+    }
+  ],
+  "failures": 0
+}

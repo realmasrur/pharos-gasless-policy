@@ -1,0 +1,38 @@
+{
+  "takenAt": "2026-12-13T08:27:42.143Z",
+  "chainId": "688689",
+  "sponsor": "0x32B5B3027799495A3A58f2f96e3DdC82F8504E4E",
+  "target": "0x72124f98aa2dfcE7EcaEa7fB6495eb868ef8A060",
+  "accounts": {
+    "A": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f",
+    "B": "0x3f54b89c8f54858cca2085a9ec00c01e65bf029a",
+    "C": "0xb67cf3975faab151a698f3a4e6c0521aac5c2ead"
+  },
+  "limits": {
+    "maxGasLimit": "200000",
+    "maxFeePerGasCap": "100000000000",
+    "maxValue": "0",
+    "cooldown": "0",
+    "globalRemaining": "100",
+    "voucherSigner": "0xc72fcdcf3fcd21e1274968b0bdbef167de19940f",
+    "owner": "0xaa2172432331a72b60e87c2fcaf9e927ffb54a4f"
+  },
+  "state": {
+    "A": {
+      "enrolled": true,
+      "quota": "3",
+      "lastUsed": "0"
+    },
+    "B": {
+      "enrolled": true,
+      "quota": "3",
+      "lastUsed": "0"
+    },
+    "C": {
+      "enrolled": false,
+      "quota": "0",
+      "lastUsed": "0"
+    },
+    "global": "100"
+  }
+}
