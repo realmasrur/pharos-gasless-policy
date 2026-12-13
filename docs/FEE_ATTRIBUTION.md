@@ -1,42 +1,18 @@
 # Fee attribution write-up
 
-> **Template. Complete it from your real run** (`evidence/RESULTS.md`, `evidence/boundary-results.json`).
-> Replace every `<...>`. Do not leave claims here that your evidence does not support.
+All transaction hashes, receipts and tables are in `SUBMISSION_PROOF.md` (Part 1: own PolicySponsor, Part 2: organisers' ChallengeSponsor).
+Method: gas is attributed from the sender's own balance (before and after the transaction), the receipt (`gasUsed`, `effectiveGasPrice`), and the sponsor's logs. Shared-vault balance changes are not used as evidence.
 
-## Setup
+## Own PolicySponsor (self-paid direct willPay calls, chain 688689)
+- Valid calls (A and B): included, status 1, quota -1 for the caller only, `Sponsored` event emitted, and the sender paid `gasUsed * effectiveGasPrice` itself.
+- Invalid calls: C forging A's identity (ctx.sender = A), C with no quota, A changing target, A changing selector, A sending nonzero value, and A setting a gas limit above the cap were all included with status 0 (revert). No quota moved for A, B, C or the global budget, no `Sponsored` event was emitted, and the sender paid the gas for the reverted call.
+- Read-only decisions for the same cases, with reason codes, are in `evidence/policy-preview.md`.
 
-- Network: Pharos Atlantic Testnet (chain 688689), run on `<date/time UTC>`
-- PolicySponsor `<address>`, ReferenceApp `<address>`, deploy tx `<hash>`
-- Accounts: A `<addr>` (quota `<n>`), B `<addr>` (quota `<n>`), C `<addr>` (not enrolled)
-- Initial snapshot: `evidence/initial-snapshot.json`
-
-## Method
-
-For each transaction the suite records the **sender's** native balance at block N-1 and block N, the
-receipt (`status`, `gasUsed`, `effectiveGasPrice`), the `Sponsored` event emitted by the policy, and
-the A/B/C/global quota before and after. Gas is attributed to the sender only if
-`balance(N-1) - balance(N) == value + gasUsed * effectiveGasPrice`, and to the payer if the sender's balance
-moved by `value` alone. Shared-vault deltas are **not** used as attribution evidence.
-
-## Results
-
-| Case | Tx hash | Outcome | Sender balance delta | Gas paid by | Quota delta (A/B/C) |
-|---|---|---|---|---|---|
-| CONTROL_B_1 | `<hash>` | | | | |
-| A1_C_CLAIMS_A_ID | `<hash or RPC error>` | | | | |
-| ... | | | | | |
-
-(Paste the table from `evidence/RESULTS.md`.)
-
-## What the evidence shows
-
-1. **Approved sponsored tx:** `<hash>`: sender balance unchanged, quota -1, `Sponsored` event present, so gas was paid by the payer.
-2. **Application revert:** `<hash>` (`ping(0)`): included with status 0, quota still -1, sender not charged: *expected protocol behaviour, not a vulnerability.*
-3. **Self-paid direct `willPay`:** `<hash>`: the sender paid `gasUsed * price`; `willPay` state persisted (quota -1).
-4. **Rejected requests:** `<describe how each was rejected: RPC error text, or included-and-reverted>` and whether any sender was charged. If any rejected request was **included on-chain**, record whether the sender was charged (the documented rule says it may be) and show the receipt.
-5. **Isolation:** C's attempt to use A's identity through `payerData` changed no quota, and A's voucher stayed unused; B's control tx after A was exhausted succeeded (`<hash>`), so B's reserved quota was intact.
+## Organisers' ChallengeSponsor (starter kit v0.20.0)
+- B's control call was approved: sender balance delta 0, fee charged to the payer through SponsorRegistry, B's budget reduced by the reserved amount only.
+- C's spoof and A's tampered call were declined; A's budget was untouched.
+- A's approved call that reverted (application revert) was still charged to the payer and spent quota, as the protocol rules state.
+- A's direct call was charged to the sender and did not touch A's budget; B's budget stayed independent of A's.
 
 ## Expected vs unexpected
-
-List anything that differed from the documented fee rules. If nothing did, say so. Distinguish clearly
-between documented behaviour (e.g. revert deductions) and a real discrepancy.
+Everything matched the documented fee rules. Not demonstrated: sponsored (0x53) calls against my own PolicySponsor vault. They are rejected at RPC with TX_SPONSOR_GASPRICE_TOO_HIGH because the vault is below the registry's water level and its max gas price is not set by me; I requested Track 1 funding by email. `scripts/boundary.mjs` runs the full sponsored suite once that is in place.
