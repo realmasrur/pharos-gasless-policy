@@ -41,3 +41,34 @@ SENDER pays gas on a self-paid call) and move **no** quota. Reproduce: `node scr
 | A3B_GAS_CAP | [0xacebdf…0a4c](https://atlantic.pharosscan.xyz/tx/0xacebdf488bf0be8d221ddef82eb381d8a32ae9c4be671340c53340ca72120a4c) | INCLUDED_REVERTED (status 0) | GAS_LIMIT_TOO_HIGH | 0/0/0 | sender |
 
 Result: all cases behaved as expected.
+
+
+---
+
+# Part 2: Account A/B/C exercises on the organisers ChallengeSponsor (starter kit v0.20.0)
+
+# Submission Boundary & Fee Attribution Proof
+
+- **Environment**: Pharos Atlantic Testnet (Chain ID `688689`)
+- **Secret Scan**: Passed configured-key and assignment checks
+- **Attribution Method**: Per-transaction `0x53` envelope, `receipt.gasUsed * effectiveGasPrice`, sender balance delta, and decoded Payer policy logs (independent of shared Vault balance noise).
+
+## Confirmed On-Chain Transactions
+
+| Step / Boundary | Type | Receipt Status | Sender | Actual Gas Fee | Fee Bearer | Explorer Link |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `01-identity-and-call-isolation/cSpoofAttempt` | `0x53` | REVERTED (0x0) | `0xb67cF397...` | `0.00002912 PROS` | Sender (0xb67cF3975faAB151a698f3A4E6c0521aaC5C2EAd) | [0xb2d1bef08c...](https://atlantic.pharosscan.xyz/tx/0xb2d1bef08c071a3f0d18b3f9ecb6d6b1800424c2fa8ebf1574730360dbbff6bf) |
+| `01-identity-and-call-isolation/aTamperAttempt` | `0x53` | REVERTED (0x0) | `0xAa217243...` | `0.000027399 PROS` | Sender (0xAa2172432331A72B60e87C2FCAf9e927FfB54A4F) | [0xd1866dfb5c...](https://atlantic.pharosscan.xyz/tx/0xd1866dfb5cce22d94c95ebf8eb9449493ab010bac9191637849324535e31576d) |
+| `01-identity-and-call-isolation/bControlAttempt` | `0x53` | SUCCESS (0x1) | `0x3F54B89C...` | `0.000034266 PROS` | Payer (0xfa219F1493D5ee63cEbC266327E40F0A299D431B) via SponsorRegistry | [0xf5bdf741a1...](https://atlantic.pharosscan.xyz/tx/0xf5bdf741a1457fc75916e47c82163e4be18cb9796a44f9e8fb2704e9abb6ad12) |
+| `02-revert-and-ledger-forensics/aRevertStep` | `0x53` | REVERTED (0x0) | `0xAa217243...` | `0.000034233 PROS` | Payer (0xfa219F1493D5ee63cEbC266327E40F0A299D431B) via SponsorRegistry | [0xdfbb1753db...](https://atlantic.pharosscan.xyz/tx/0xdfbb1753db911df1cc6053da4d12679299c240bf2d7dbe9f60e9c6ff5c62540e) |
+| `02-revert-and-ledger-forensics/aDirectWillPayStep` | `0x2` | SUCCESS (0x1) | `0xAa217243...` | `0.00002995 PROS` | Sender (0xAa2172432331A72B60e87C2FCAf9e927FfB54A4F) | [0xe463a7acc2...](https://atlantic.pharosscan.xyz/tx/0xe463a7acc2644ca4c952cdec78eb26188e5f17ae9ef8fac74ab713fdf25a7ec7) |
+
+## Reproduction Commands
+
+```bash
+cp .env.example .env   # Reviewer populates held-back A / B / C test keys
+npm ci
+./lab preflight
+npm run challenge:01 -- --broadcast
+npm run challenge:02 -- --broadcast
+```
